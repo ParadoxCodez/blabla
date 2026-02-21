@@ -1,0 +1,377 @@
+.help-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.help-left,
+.help-right {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.current-load-card {
+    background-color: white;
+    border: 1px solid #e1e4e8;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.03);
+}
+
+.load-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.load-info h3 {
+    margin: 0;
+    color: #1a1a2e;
+}
+
+.load-percent {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ff9900;
+}
+
+.load-bar-wrap {
+    height: 10px;
+    background-color: #f6f8fa;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.load-fill {
+    height: 100%;
+}
+
+.load-fill.orange {
+    background-color: #ff9900;
+}
+
+.load-fill.teal {
+    background-color: #00d4aa;
+}
+
+.load-fill.red {
+    background-color: #ff3333;
+}
+
+.warning-text {
+    margin: 0;
+    color: #ff9900;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.request-form-card {
+    background-color: white;
+    border: 1px solid #e1e4e8;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.03);
+}
+
+.request-form-card h2 {
+    margin: 0 0 20px;
+    color: #1a1a2e;
+    border-bottom: 1px solid #e1e4e8;
+    padding-bottom: 10px;
+}
+
+.form-layout-row {
+    display: flex;
+    gap: 20px;
+}
+
+.flex-1 {
+    flex: 1;
+}
+
+.urgency-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.urgency-option {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.urgency-option input {
+    display: none;
+}
+
+.u-btn {
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: 2px solid transparent;
+    width: 100%;
+    transition: 0.2s;
+}
+
+.bg-red {
+    background-color: #ffe6e6;
+    color: #cc0000;
+}
+
+.bg-orange {
+    background-color: #fff2e6;
+    color: #cc7a00;
+}
+
+.bg-yellow {
+    background-color: #ffffe6;
+    color: #cca300;
+}
+
+input[type="radio"]:checked+.u-btn.bg-red {
+    border-color: #cc0000;
+}
+
+input[type="radio"]:checked+.u-btn.bg-orange {
+    border-color: #ff9900;
+}
+
+input[type="radio"]:checked+.u-btn.bg-yellow {
+    border-color: #ffcc00;
+}
+
+.disabled {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.ai-matching-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    border-radius: 12px;
+    padding: 40px;
+    border: 1px dashed #00d4aa;
+}
+
+.ai-matching-state h3 {
+    color: #586069;
+    margin: 15px 0 0;
+}
+
+.mt-15 {
+    margin-top: 15px;
+}
+
+.ai-recommendation-card {
+    background-color: white;
+    border: 2px solid #00cc44;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 204, 68, 0.1);
+}
+
+.match-header {
+    background-color: #e6ffe6;
+    padding: 15px 20px;
+    border-bottom: 1px solid #00cc44;
+}
+
+.match-header h2 {
+    margin: 0;
+    color: #009933;
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.match-body {
+    padding: 25px;
+}
+
+.match-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.m-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #00d4aa;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.m-info h3 {
+    margin: 0 0 5px;
+    color: #1a1a2e;
+}
+
+.m-info span {
+    color: #586069;
+    font-size: 0.9rem;
+}
+
+.match-reasons ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px;
+}
+
+.match-reasons li {
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #1a1a2e;
+}
+
+.match-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-text {
+    background: none;
+    border: none;
+    color: #586069;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.mt-30 {
+    margin-top: 30px;
+}
+
+.available-nurses-list h3,
+.active-requests-section h3 {
+    margin: 0 0 15px;
+    color: #1a1a2e;
+    font-size: 1.1rem;
+}
+
+.nurses-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mini-nurse-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background-color: white;
+    border: 1px solid #e1e4e8;
+    border-radius: 8px;
+}
+
+.n-details strong {
+    display: block;
+    margin-bottom: 3px;
+    color: #1a1a2e;
+}
+
+.n-details span {
+    color: #8b949e;
+    font-size: 0.8rem;
+}
+
+.n-status {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    width: 80px;
+}
+
+.small-text {
+    font-size: 0.75rem;
+    color: #586069;
+    font-weight: bold;
+}
+
+.mini-load-bar {
+    width: 100%;
+    height: 4px;
+    background-color: #e1e4e8;
+    border-radius: 2px;
+}
+
+.btn-outline-small {
+    background: white;
+    border: 1px solid #d1d5da;
+    color: #1a1a2e;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-outline-small:hover {
+    background-color: #f6f8fa;
+}
+
+.req-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.req-status-card {
+    background-color: white;
+    border: 1px solid #e1e4e8;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.req-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    color: #1a1a2e;
+}
+
+.req-top .eta {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #586069;
+}
+
+.req-mid {
+    color: #586069;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.req-bot {
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.text-green {
+    color: #00cc44;
+}
+
+.text-orange {
+    color: #ff9900;
+}

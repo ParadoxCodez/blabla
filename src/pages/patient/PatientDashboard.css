@@ -1,0 +1,364 @@
+.patient-layout {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f6f8fa;
+    font-family: 'Inter', sans-serif;
+    color: #1a1a2e;
+}
+
+.patient-top-bar {
+    margin-bottom: 30px;
+}
+
+.patient-greeting h1 {
+    margin: 0 0 5px;
+    color: #1a1a2e;
+    font-size: 1.8rem;
+}
+
+.patient-greeting p {
+    margin: 0;
+    color: #586069;
+    font-size: 1.1rem;
+}
+
+.patient-greeting strong {
+    color: #00d4aa;
+}
+
+.health-status-card {
+    background-color: white;
+    border: 1px solid #e1e4e8;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.03);
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.health-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.health-header h2 {
+    margin: 0 0 5px;
+    color: #586069;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.condition-text {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #1a1a2e;
+}
+
+.pulse-animation-container {
+    height: 60px;
+    width: 100%;
+    margin: 20px 0;
+    border-bottom: 1px solid #e1e4e8;
+}
+
+.pulse-line {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: #00d4aa;
+    stroke-width: 2;
+    stroke-dasharray: 200;
+    stroke-dashoffset: 200;
+    animation: dash 2s linear infinite;
+}
+
+@keyframes dash {
+    from {
+        stroke-dashoffset: 200;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.vitals-message {
+    color: #00cc44;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.mini-vitals-row {
+    display: flex;
+    justify-content: space-between;
+    background-color: #fcfcfc;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #e1e4e8;
+}
+
+.mini-vital {
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mini-vital .icon {
+    font-size: 1.3rem;
+}
+
+.patient-grid {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 30px;
+}
+
+.grid-left {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.grid-right {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.patient-card {
+    background-color: white;
+    border: 1px solid #e1e4e8;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.03);
+}
+
+.patient-card h3 {
+    margin: 0 0 20px;
+    color: #1a1a2e;
+    border-bottom: 1px solid #e1e4e8;
+    padding-bottom: 10px;
+}
+
+.patient-progress-container {
+    margin-bottom: 25px;
+}
+
+.progress-text {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: #586069;
+    font-weight: 600;
+}
+
+.progress-bar-bg {
+    height: 8px;
+    background-color: #e1e4e8;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background-color: #00d4aa;
+    border-radius: 4px;
+}
+
+.care-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.care-item {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.care-icon {
+    font-size: 1.2rem;
+}
+
+.care-details strong {
+    display: block;
+    margin-bottom: 3px;
+    color: #1a1a2e;
+}
+
+.care-details p {
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+.status-text.completed {
+    color: #00cc44;
+}
+
+.status-text.in-progress {
+    color: #ff9900;
+}
+
+.status-text.upcoming {
+    color: #8b949e;
+}
+
+.medications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.patient-med-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    border: 1px solid #e1e4e8;
+    border-radius: 8px;
+    background-color: #fcfcfc;
+}
+
+.med-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.med-icon.bg-blue {
+    background-color: #e6f0ff;
+}
+
+.med-icon.bg-orange {
+    background-color: #fff2e6;
+}
+
+.med-icon.bg-green {
+    background-color: #e6ffe6;
+}
+
+.med-info {
+    flex: 1;
+}
+
+.med-info strong {
+    display: block;
+    color: #1a1a2e;
+    margin-bottom: 3px;
+}
+
+.med-info p {
+    margin: 0;
+    color: #586069;
+    font-size: 0.85rem;
+}
+
+.next-dose {
+    text-align: right;
+}
+
+.next-dose span {
+    display: block;
+    font-size: 0.8rem;
+    color: #8b949e;
+}
+
+.next-dose strong {
+    color: #1a1a2e;
+}
+
+.team-member {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.team-member:last-child {
+    margin-bottom: 0;
+}
+
+.team-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.team-avatar.bg-blue {
+    background-color: #0066cc;
+}
+
+.team-avatar.bg-teal {
+    background-color: #00d4aa;
+}
+
+.team-info strong {
+    display: block;
+    color: #1a1a2e;
+    font-size: 1.1rem;
+}
+
+.team-info .role {
+    display: block;
+    color: #586069;
+    font-size: 0.9rem;
+    margin: 3px 0;
+}
+
+.status-note {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.text-blue {
+    color: #0066cc;
+}
+
+.text-green {
+    color: #00cc44;
+}
+
+.notifications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.notif-card {
+    display: flex;
+    gap: 10px;
+    padding: 12px;
+    background-color: #f6f8fa;
+    border-radius: 8px;
+    border: 1px solid #e1e4e8;
+}
+
+.notif-icon {
+    flex-shrink: 0;
+}
+
+.notif-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #1a1a2e;
+    line-height: 1.4;
+}

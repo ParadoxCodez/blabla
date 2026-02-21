@@ -1,0 +1,70 @@
+.recovery-progress-card {
+    background-color: white;
+    border: 1px solid #e1e4e8;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.03);
+    margin-bottom: 40px;
+}
+
+.recovery-header h3 {
+    margin: 0 0 25px;
+    color: #1a1a2e;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+.recovery-bar-container {
+    height: 20px;
+    background-color: #e1e4e8;
+    border-radius: 10px;
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.recovery-bar {
+    height: 100%;
+    background-color: #00d4aa;
+    border-radius: 10px;
+    background-image: linear-gradient(45deg,
+            rgba(255, 255, 255, 0.15) 25%,
+            transparent 25%,
+            transparent 50%,
+            rgba(255, 255, 255, 0.15) 50%,
+            rgba(255, 255, 255, 0.15) 75%,
+            transparent 75%,
+            transparent);
+    background-size: 1rem 1rem;
+    animation: progress-stripe 1s linear infinite;
+}
+
+@keyframes progress-stripe {
+    from {
+        background-position: 1rem 0;
+    }
+
+    to {
+        background-position: 0 0;
+    }
+}
+
+.marker {
+    position: absolute;
+    top: 30px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #586069;
+}
+
+.marker.start {
+    left: 0;
+}
+
+.marker.end {
+    right: 0;
+    color: #00d4aa;
+}
+
+.mt-5 {
+    margin-top: 5px;
+}

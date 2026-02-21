@@ -1,0 +1,55 @@
+.not-found-page {
+    min-height: 100vh;
+    background-color: #0d1117;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+    color: white;
+    text-align: center;
+}
+
+.nf-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.nf-title {
+    font-size: 8rem;
+    font-weight: 900;
+    margin: 0;
+    color: #00d4aa;
+    line-height: 1;
+    text-shadow: 0 0 20px rgba(0, 212, 170, 0.3);
+}
+
+.nf-subtitle {
+    font-size: 2rem;
+    margin: 0;
+    color: white;
+}
+
+.nf-text {
+    font-size: 1.1rem;
+    color: #8b949e;
+    margin: 0 0 20px;
+}
+
+.nf-icon {
+    font-size: 5rem;
+    margin-bottom: 30px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.nf-actions {
+    display: flex;
+    gap: 20px;
+}
+
+.nf-btn {
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    min-width: 180px;
+}

@@ -1,0 +1,381 @@
+/* RoleSelectionPage.css */
+
+/* Variables matching LandingPage */
+:root {
+    --bg-primary: #0d1117;
+    --bg-secondary: #161b22;
+    --card-bg: rgba(22, 27, 34, 0.9);
+    --accent-teal: #00d4aa;
+    --text-primary: #ffffff;
+    --text-secondary: #8b949e;
+    --border-color: #30363d;
+}
+
+/* Page Transition */
+.page-transition {
+    animation: fadeInPage 0.8s ease-out forwards;
+}
+
+@keyframes fadeInPage {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.role-page {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    background-color: var(--bg-primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    color: var(--text-primary);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Very subtle grid pattern overlay */
+.role-page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.role-header {
+    z-index: 1;
+    text-align: center;
+    margin-bottom: 4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.access-badge {
+    background: rgba(0, 212, 170, 0.1);
+    color: var(--accent-teal);
+    border: 1px solid rgba(0, 212, 170, 0.3);
+    padding: 0.5rem 1.25rem;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.role-header h1 {
+    font-size: 3.5rem;
+    margin: 0 0 0.5rem 0;
+    font-weight: 800;
+    color: var(--text-primary);
+    position: relative;
+    display: inline-block;
+}
+
+.heading-underline {
+    height: 4px;
+    background: var(--accent-teal);
+    width: 0;
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    border-radius: 2px;
+    animation: drawUnderline 0.8s 0.3s ease-out forwards;
+}
+
+@keyframes drawUnderline {
+    to {
+        width: 100%;
+    }
+}
+
+.role-header p {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    margin-top: 1.5rem;
+    font-weight: 400;
+}
+
+.roles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    max-width: 900px;
+    width: 100%;
+    z-index: 1;
+}
+
+.stagger-1 {
+    animation: slideUpFade 0.6s 0.1s ease-out forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.stagger-2 {
+    animation: slideUpFade 0.6s 0.2s ease-out forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.stagger-3 {
+    animation: slideUpFade 0.6s 0.3s ease-out forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.stagger-4 {
+    animation: slideUpFade 0.6s 0.4s ease-out forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+@keyframes slideUpFade {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Premium Card Styles */
+.role-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 2.5rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    overflow: hidden;
+    will-change: transform;
+    transform-style: preserve-3d;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Hover States per Role */
+.role-card.Nurse:hover {
+    border-color: #00d4aa;
+}
+
+.role-card.Doctor:hover {
+    border-color: #3b82f6;
+}
+
+.role-card.Patient:hover {
+    border-color: #10b981;
+}
+
+.role-card.Admin:hover {
+    border-color: #8b5cf6;
+}
+
+.role-card:hover {
+    transform: translateY(-8px) scale(1.02) !important;
+    /* override js inline if needed, but js handles tilt */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* Make sure tilt doesn't fight translateY hover too badly, 
+we will manage that in JS padding tilt outputs */
+
+.card-content {
+    pointer-events: none;
+    /* So mousemove tracks card evenly */
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.role-icon-wrap {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+    transition: box-shadow 0.3s ease;
+    font-size: 3rem;
+    position: relative;
+}
+
+.role-card.Nurse .role-icon-wrap {
+    background: rgba(0, 212, 170, 0.1);
+    color: #00d4aa;
+}
+
+.role-card.Doctor .role-icon-wrap {
+    background: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
+}
+
+.role-card.Patient .role-icon-wrap {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+}
+
+.role-card.Admin .role-icon-wrap {
+    background: rgba(139, 92, 246, 0.1);
+    color: #8b5cf6;
+}
+
+.role-card.Nurse:hover .role-icon-wrap {
+    box-shadow: 0 0 20px rgba(0, 212, 170, 0.4);
+}
+
+.role-card.Doctor:hover .role-icon-wrap {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+}
+
+.role-card.Patient:hover .role-icon-wrap {
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+}
+
+.role-card.Admin:hover .role-icon-wrap {
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+}
+
+.role-card h2 {
+    font-size: 1.75rem;
+    margin-bottom: 0.75rem;
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.role-card p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    line-height: 1.5;
+    flex-grow: 1;
+}
+
+.role-tag {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.role-card.Nurse .role-tag {
+    background: rgba(0, 212, 170, 0.1);
+    color: #00d4aa;
+    border: 1px solid rgba(0, 212, 170, 0.2);
+}
+
+.role-card.Doctor .role-tag {
+    background: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.role-card.Patient .role-tag {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.role-card.Admin .role-tag {
+    background: rgba(139, 92, 246, 0.1);
+    color: #8b5cf6;
+    border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+.card-arrow {
+    position: absolute;
+    bottom: 2.5rem;
+    right: 2rem;
+    font-size: 1.5rem;
+    opacity: 0;
+    transform: translateX(20px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.role-card.Nurse .card-arrow {
+    color: #00d4aa;
+}
+
+.role-card.Doctor .card-arrow {
+    color: #3b82f6;
+}
+
+.role-card.Patient .card-arrow {
+    color: #10b981;
+}
+
+.role-card.Admin .card-arrow {
+    color: #8b5cf6;
+}
+
+.role-card:hover .card-arrow {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.role-footer {
+    margin-top: 4rem;
+    z-index: 1;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.security-text {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.btn-back {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 0.6rem 1.5rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-back:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+    .roles-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .role-header h1 {
+        font-size: 2.5rem;
+    }
+}

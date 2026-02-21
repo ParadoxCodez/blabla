@@ -1,0 +1,585 @@
+/* AuthPage.css */
+
+/* Variables matching LandingPage */
+:root {
+    --bg-primary: #0d1117;
+    --bg-secondary: #161b22;
+    --accent-teal: #00d4aa;
+    --text-primary: #ffffff;
+    --text-secondary: #8b949e;
+    --border-color: #30363d;
+    --light-bg: #f6f8fa;
+    --input-border: #d1d5db;
+    --error-color: #ef4444;
+}
+
+/* Page Transition */
+.page-transition {
+    animation: fadeInPage 0.8s ease-out forwards;
+}
+
+@keyframes fadeInPage {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.auth-page {
+    display: flex;
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+    background-color: var(--light-bg);
+}
+
+/* LEFT SIDE - DARK 55% */
+.auth-left {
+    flex: 0 0 55%;
+    background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 4rem;
+    color: var(--text-primary);
+    position: relative;
+    overflow: hidden;
+    clip-path: polygon(0 0, 100% 0, 85% 100%, 0 100%);
+}
+
+.auth-nav {
+    z-index: 2;
+    position: relative;
+    margin-bottom: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.auth-nav .brand {
+    font-size: 2rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.auth-nav .brand .teal-dot {
+    color: var(--accent-teal);
+}
+
+.auth-nav p {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    max-width: 80%;
+}
+
+.feature-pills {
+    position: relative;
+    flex-grow: 1;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 2rem;
+    padding-left: 2rem;
+}
+
+.feature-pill {
+    background: rgba(13, 17, 23, 0.6);
+    border: 1px solid var(--accent-teal);
+    backdrop-filter: blur(10px);
+    padding: 0.75rem 1.5rem;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    opacity: 0.9;
+}
+
+/* Floating animations */
+.pill-1 {
+    animation: floatSlow 8s ease-in-out infinite;
+    margin-left: 0;
+}
+
+.pill-2 {
+    animation: floatSlow 9s ease-in-out infinite reverse;
+    margin-left: 4rem;
+    border-color: #3b82f6;
+}
+
+.pill-3 {
+    animation: floatSlow 7s ease-in-out infinite 1s;
+    margin-left: 2rem;
+    border-color: #8b5cf6;
+}
+
+@keyframes floatSlow {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.testimonial {
+    background: rgba(22, 27, 34, 0.5);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    max-width: 80%;
+    z-index: 2;
+    backdrop-filter: blur(10px);
+}
+
+.test-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #e1e4e8;
+    font-style: italic;
+    margin-bottom: 1rem;
+}
+
+.test-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.test-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--accent-teal);
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.test-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.test-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.test-role {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* RIGHT SIDE - WHITE 45% */
+.auth-right {
+    flex: 0 0 45%;
+    background-color: var(--light-bg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem;
+    position: relative;
+    z-index: 1;
+}
+
+.auth-form-container {
+    width: 100%;
+    max-width: 420px;
+    margin-left: -5%;
+    /* Offset for clip path visually */
+}
+
+.role-badge {
+    background-color: #ffffff;
+    color: #24292e;
+    padding: 0.6rem 1.25rem;
+    border-radius: 30px;
+    display: inline-flex;
+    align-items: center;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    border: 1px solid var(--input-border);
+    font-size: 0.85rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+}
+
+/* Badge role colors */
+.badge-color-nurse {
+    color: #00d4aa;
+}
+
+.badge-color-doctor {
+    color: #3b82f6;
+}
+
+.badge-color-patient {
+    color: #10b981;
+}
+
+.badge-color-admin {
+    color: #8b5cf6;
+}
+
+.auth-header {
+    font-size: 2rem;
+    color: #1a1a1a;
+    margin-bottom: 0.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.auth-sub {
+    color: #586069;
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+}
+
+/* Pill Toggle */
+.auth-toggle {
+    display: flex;
+    background-color: #e1e4e8;
+    padding: 4px;
+    border-radius: 30px;
+    margin-bottom: 2.5rem;
+    position: relative;
+}
+
+.toggle-slider {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    width: calc(50% - 4px);
+    background-color: #ffffff;
+    border-radius: 30px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.auth-toggle.is-login .toggle-slider {
+    transform: translateX(0);
+}
+
+.auth-toggle.is-signup .toggle-slider {
+    transform: translateX(100%);
+}
+
+.toggle-btn {
+    flex: 1;
+    padding: 0.6rem;
+    background: none;
+    border: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #586069;
+    cursor: pointer;
+    z-index: 1;
+    transition: color 0.3s;
+}
+
+.toggle-btn.active {
+    color: #24292e;
+}
+
+/* Input Wrappers & Floating Labels */
+.form-group {
+    position: relative;
+    /* Instead of margin-bottom, we might let the class expandable-field handle it */
+    margin-bottom: 1.25rem;
+}
+
+.expandable-field {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    margin-bottom: 0;
+    transition: max-height 0.5s ease, opacity 0.5s ease, margin-bottom 0.5s ease;
+}
+
+.expandable-field.expanded {
+    max-height: 80px;
+    /* enough for input + label + error */
+    opacity: 1;
+    margin-bottom: 1.25rem;
+}
+
+.input-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.1rem;
+    color: #9ca3af;
+    pointer-events: none;
+    z-index: 2;
+    transition: color 0.3s ease;
+}
+
+.floating-label {
+    position: absolute;
+    left: 3rem;
+    /* past the icon */
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.95rem;
+    color: #9ca3af;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 2;
+    background-color: transparent;
+    padding: 0 4px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 1.2rem 1rem 0.5rem 3rem;
+    /* make room for label to float and icon left */
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    background-color: #ffffff;
+    box-sizing: border-box;
+    color: #24292e;
+    height: 56px;
+    position: relative;
+    z-index: 1;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--accent-teal);
+    box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.2);
+}
+
+/* When input is focused, OR has a value, float the label */
+.form-input:focus~.floating-label,
+.form-input:not(:placeholder-shown)~.floating-label {
+    top: 14px;
+    font-size: 0.75rem;
+    color: var(--accent-teal);
+}
+
+.form-input:not(:focus):not(:placeholder-shown)~.floating-label {
+    color: #6b7280;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    color: #9ca3af;
+    z-index: 2;
+    transition: color 0.2s;
+}
+
+.password-toggle:hover {
+    color: #4b5563;
+}
+
+/* Shake Animation for Validation */
+@keyframes shakeInput {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    50% {
+        transform: translateX(5px);
+    }
+
+    75% {
+        transform: translateX(-5px);
+    }
+}
+
+.input-error {
+    border-color: var(--error-color) !important;
+    animation: shakeInput 0.4s ease-in-out;
+}
+
+.input-error:focus {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2) !important;
+}
+
+.auth-error-text {
+    color: var(--error-color);
+    font-size: 0.8rem;
+    margin-top: 0.4rem;
+    display: block;
+    animation: fadeUp 0.3s ease-out;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Submit Button & Fake Spinner */
+.submit-btn {
+    width: 100%;
+    background-color: var(--accent-teal);
+    color: #000;
+    padding: 1.1rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 212, 170, 0.2);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Shine Sweep Effect */
+.submit-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0) 100%);
+    transform: skewX(-20deg);
+    transition: all 0s ease;
+}
+
+.submit-btn:not(:disabled):hover {
+    background-color: #00fcce;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 212, 170, 0.3);
+}
+
+.submit-btn:not(:disabled):hover::before {
+    left: 200%;
+    transition: left 0.7s ease;
+}
+
+.submit-btn:disabled {
+    opacity: 0.8;
+    cursor: not-allowed;
+}
+
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    border-top-color: #000;
+    animation: spin 1s linear infinite;
+    display: inline-block;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.forgot-link {
+    display: block;
+    text-align: center;
+    margin-top: 1.5rem;
+    color: #6b7280;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.forgot-link:hover {
+    color: var(--accent-teal);
+    text-decoration: underline;
+}
+
+@media (max-width: 1024px) {
+    .auth-left {
+        clip-path: none;
+        flex: 0 0 50%;
+    }
+
+    .auth-right {
+        flex: 0 0 50%;
+    }
+
+    .auth-form-container {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .auth-page {
+        flex-direction: column;
+        overflow-y: auto;
+    }
+
+    .auth-left {
+        padding: 3rem 2rem;
+        flex: none;
+        clip-path: none;
+        min-height: auto;
+    }
+
+    .feature-pills {
+        margin: 3rem 0;
+        gap: 1.5rem;
+        padding-left: 0;
+    }
+
+    .pill-2 {
+        margin-left: 1rem;
+    }
+
+    .pill-3 {
+        margin-left: 0;
+    }
+
+    .auth-right {
+        padding: 3rem 2rem;
+        flex: none;
+    }
+
+    .auth-form-container {
+        max-width: 100%;
+        margin-left: 0;
+    }
+}

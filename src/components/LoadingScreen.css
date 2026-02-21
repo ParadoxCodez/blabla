@@ -1,0 +1,103 @@
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #0d1117;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    font-family: 'Inter', sans-serif;
+    color: white;
+    transition: opacity 0.5s ease;
+}
+
+.loading-screen.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loading-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.brand-logo {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -1px;
+}
+
+.teal-dot {
+    color: #00d4aa;
+}
+
+.shimmer-bar {
+    width: 250px;
+    height: 4px;
+    background-color: #1f2937;
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+}
+
+.shimmer-fill {
+    width: 50%;
+    height: 100%;
+    background-color: #00d4aa;
+    position: absolute;
+    top: 0;
+    left: -50%;
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        left: -50%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+.spinner-ring {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(0, 212, 170, 0.2);
+    border-left-color: #00d4aa;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.loading-tagline {
+    color: #8b949e;
+    font-size: 1rem;
+    margin: 0;
+    animation: pulse-soft 2s infinite alternate;
+}
+
+@keyframes pulse-soft {
+    from {
+        opacity: 0.5;
+    }
+
+    to {
+        opacity: 1;
+    }
+}

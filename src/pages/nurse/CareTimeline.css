@@ -1,0 +1,242 @@
+.compact {
+    padding: 15px 30px;
+}
+
+.compact .avatar-xl {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+}
+
+.blockchain-badge {
+    background-color: #0d1117;
+    color: white;
+    padding: 20px 30px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.blockchain-info h2 {
+    color: #00d4aa;
+    margin: 0 0 5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.blockchain-info p {
+    color: #8b949e;
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.blockchain-meta {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.verified-badge {
+    background-color: rgba(0, 204, 68, 0.2);
+    color: #33cc33;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.hash-display {
+    background-color: #1f2937;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-family: monospace;
+    color: #8b949e;
+}
+
+.timeline-section {
+    background-color: white;
+    border: 1px solid #e1e4e8;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.03);
+}
+
+.timeline-filters {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 40px;
+    justify-content: center;
+}
+
+.filter-btn {
+    background: none;
+    border: 1px solid #e1e4e8;
+    padding: 8px 20px;
+    border-radius: 20px;
+    color: #586069;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background-color: #00d4aa;
+    color: white;
+    border-color: #00d4aa;
+}
+
+.timeline-container {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.timeline-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 4px;
+    background-color: #00d4aa;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+.timeline-event {
+    display: flex;
+    justify-content: flex-end;
+    padding-right: 50%;
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.timeline-event.left {
+    padding-right: 50%;
+    padding-left: 0;
+}
+
+.timeline-event.right {
+    padding-left: 50%;
+    padding-right: 0;
+    justify-content: flex-start;
+}
+
+.event-icon {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 40px;
+    background-color: white;
+    border: 4px solid #00d4aa;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    z-index: 10;
+}
+
+.event-content {
+    background-color: #f6f8fa;
+    border: 1px solid #e1e4e8;
+    padding: 15px 20px;
+    border-radius: 12px;
+    width: 90%;
+    position: relative;
+}
+
+.timeline-event.left .event-content {
+    margin-right: 40px;
+}
+
+.timeline-event.left .event-content::after {
+    content: '';
+    position: absolute;
+    top: 15px;
+    right: -10px;
+    border-width: 10px 0 10px 10px;
+    border-style: solid;
+    border-color: transparent transparent transparent #e1e4e8;
+}
+
+.timeline-event.left .event-content::before {
+    content: '';
+    position: absolute;
+    top: 15px;
+    right: -8px;
+    border-width: 10px 0 10px 10px;
+    border-style: solid;
+    border-color: transparent transparent transparent #f6f8fa;
+    z-index: 1;
+}
+
+.timeline-event.right .event-content {
+    margin-left: 40px;
+}
+
+.timeline-event.right .event-content::after {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: -10px;
+    border-width: 10px 10px 10px 0;
+    border-style: solid;
+    border-color: transparent #e1e4e8 transparent transparent;
+}
+
+.timeline-event.right .event-content::before {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: -8px;
+    border-width: 10px 10px 10px 0;
+    border-style: solid;
+    border-color: transparent #f6f8fa transparent transparent;
+    z-index: 1;
+}
+
+.event-time {
+    color: #00d4aa;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+.event-content h3 {
+    margin: 0 0 5px;
+    color: #1a1a2e;
+    font-size: 1.1rem;
+}
+
+.event-content p {
+    color: #586069;
+    margin: 0 0 10px;
+    font-size: 0.95rem;
+}
+
+.event-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #e1e4e8;
+    padding-top: 10px;
+    font-size: 0.85rem;
+}
+
+.person {
+    color: #8b949e;
+    font-weight: 600;
+}
+
+.block-verified {
+    color: #33cc33;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
